@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><img src="logo.jpg" alt="Noor logo" class="logo"></header>
+<main>
+  <section id="loginBox">
+    <h2>Log in</h2>
+    <form id="loginForm" style="display:grid;gap:8px;max-width:360px">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Log in</button>
+      <p class="notice" id="loginNotice"></p>
+    </form>
+  </section>
+
+  <section id="adminBox" hidden>
+    <div class="toolbar">
+      <button class="ghost" id="logout">Log out</button>
+      <button id="newBtn">Add perfume</button>
+    </div>
+
+    <form id="newForm" class="admin-row" hidden>
+      <div class="two">
+        <input name="name" placeholder="Name" required>
+        <input name="brand" placeholder="Brand">
+      </div>
+      <div class="two">
+        <input name="size_ml" type="number" min="0" placeholder="Size (ml)">
+        <input name="price" type="number" min="0" placeholder="Price (KES)" required>
+      </div>
+      <input name="image_url" placeholder="Image URL (optional)">
+      <textarea name="description" rows="2" placeholder="Description"></textarea>
+      <label><input type="checkbox" name="in_stock" checked> In stock</label>
+      <button type="submit">Save new perfume</button>
+    </form>
+
+    <div id="list"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
