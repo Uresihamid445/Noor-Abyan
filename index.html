@@ -1,52 +1,272 @@
-<!doctype html> 
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perfumes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noor Abyan</title>
+<meta name="description" content="Noor Abyan perfumery. Browse the collection and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>[hidden]{display:none!important}</style>
 </head>
 <body>
-<header>
-  <img src="logo.jpg" alt="Noor logo" class="logo">
-</header>
-<main>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Search perfumes">
-    <button class="ghost" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Noor Abyan home">
+      <img src="logo.png" alt="">
+      <span>Noor Abyan</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#collection">Collection</a>
+      <a class="link" href="#story">Our story</a>
+      <a class="link" href="#order">How to order</a>
+      <button class="btn-ghost btn-small" id="cartBtn" type="button" aria-label="Open cart">
+        Cart <span class="badge" id="cartCount">0</span>
+      </button>
+    </nav>
   </div>
-  <p id="status" class="meta">Loading products...</p>
-  <section class="grid" id="products"></section>
+</header>
+
+<main id="shop">
+  <section class="band hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Perfumery</p>
+        <h1>Noor <em>Abyan</em></h1>
+        <p class="lede" id="tagline">Noor means light in Arabic.</p>
+        <div class="hero-cta">
+          <a class="btn-gold" href="#collection">Explore the collection</a>
+          <a class="btn-ghost" href="#order">How to order</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="arch"><img src="logo.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collection" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>Our perfumes</h2>
+        </div>
+        <div class="search">
+          <label class="sr" for="search" style="position:absolute;left:-9999px">Search perfumes</label>
+          <input id="search" type="search" placeholder="Search by name, brand or notes" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="story" hidden>
+    <div class="wrap story-grid">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Behind the name</h2>
+      </div>
+      <div class="story-text" id="storyText"></div>
+    </div>
+  </section>
+
+  <section class="band" id="order" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">How to order</p>
+      <h2>Three steps, all on WhatsApp</h2>
+      <ol class="steps">
+        <li><h3>Choose</h3><p>Browse the collection and add the perfumes you like to your cart.</p></li>
+        <li><h3>Send your order</h3><p>Enter your name, phone and delivery place. Your order opens in WhatsApp, ready to send.</p></li>
+        <li><h3>Confirm and pay</h3><p>We reply on WhatsApp to confirm your order, delivery and payment.</p></li>
+      </ol>
+    </div>
+  </section>
 </main>
 
-<aside class="cart" id="cartPanel" aria-label="Cart">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong>Your cart</strong>
-    <button class="ghost" id="closeCart">Close</button>
+<!-- ============ Owner panel (#owner) ============ -->
+<section id="owner" hidden>
+  <div class="wrap">
+    <div class="owner-bar">
+      <div>
+        <p class="eyebrow" style="margin:0">Owner panel</p>
+        <h2 style="font-size:2.2rem">Manage your store</h2>
+      </div>
+      <div class="actions" style="margin:0">
+        <a class="btn-ghost btn-small" href="#top">View the shop</a>
+        <button class="btn-ghost btn-small" id="signOut" type="button" hidden>Log out</button>
+      </div>
+    </div>
+
+    <div id="demoNote" class="demo-note" hidden>
+      <span>Preview mode. Products and details you save here stay in this browser only. They go live once the database is connected.</span>
+    </div>
+
+    <div class="panel" id="ownerLogin" hidden>
+      <h3>Owner login</h3>
+      <form id="loginForm" class="form-grid" style="max-width:380px">
+        <input id="loginEmail" type="email" placeholder="Email" autocomplete="username" required>
+        <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="btn-gold" type="submit">Log in</button>
+        <p class="notice" id="loginMsg"></p>
+      </form>
+    </div>
+
+    <div id="ownerPanel" hidden>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabProducts" aria-selected="true">Products</button>
+        <button type="button" role="tab" id="tabStore" aria-selected="false">Store details</button>
+      </div>
+
+      <div id="paneProducts">
+        <form class="panel" id="pform" autocomplete="off">
+          <h3 id="pformTitle">Add a perfume</h3>
+          <input type="hidden" id="pf-id">
+          <div class="fields">
+            <label class="full">Name
+              <input id="pf-name" required maxlength="80" placeholder="Perfume name">
+            </label>
+            <label>Brand
+              <input id="pf-brand" maxlength="80" placeholder="Brand or house">
+            </label>
+            <label>Type
+              <select id="pf-conc">
+                <option value="">Choose</option>
+                <option>Eau de Parfum</option>
+                <option>Eau de Toilette</option>
+                <option>Parfum</option>
+                <option>Attar / Oil</option>
+                <option>Body mist</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Size (ml)
+              <input id="pf-size" type="number" min="0" inputmode="numeric" placeholder="100">
+            </label>
+            <label>Price (KES)
+              <input id="pf-price" type="number" min="0" inputmode="numeric" required placeholder="0">
+            </label>
+            <label class="full">Description
+              <textarea id="pf-desc" rows="3" maxlength="600" placeholder="What the perfume is like"></textarea>
+            </label>
+            <label>Top notes
+              <input id="pf-top" maxlength="120" placeholder="e.g. Bergamot, saffron">
+            </label>
+            <label>Heart notes
+              <input id="pf-heart" maxlength="120" placeholder="e.g. Rose, oud">
+            </label>
+            <label class="full">Base notes
+              <input id="pf-base" maxlength="120" placeholder="e.g. Amber, musk">
+            </label>
+            <div class="full photo-row">
+              <img class="thumb" id="pf-thumb" alt="" hidden>
+              <label style="flex:1;min-width:200px">Photo
+                <input id="pf-photo" type="file" accept="image/*">
+              </label>
+            </div>
+            <label class="switch full"><input id="pf-stock" type="checkbox" checked> In stock</label>
+          </div>
+          <div class="actions">
+            <button class="btn-gold" type="submit" id="pfSave">Save perfume</button>
+            <button class="btn-ghost" type="button" id="pfCancel" hidden>Cancel editing</button>
+            <span class="notice" id="pfMsg" role="status"></span>
+          </div>
+        </form>
+
+        <div class="panel">
+          <h3>Your perfumes <span class="meta" id="ocount" style="font-family:var(--sans);font-size:.9rem;color:var(--muted)"></span></h3>
+          <div class="olist" id="olist"></div>
+        </div>
+      </div>
+
+      <div id="paneStore" hidden>
+        <form class="panel" id="sform" autocomplete="off">
+          <h3>Store details</h3>
+          <div class="fields">
+            <label class="full">Tagline (under the name on the home page)
+              <input id="sf-tagline" maxlength="140" placeholder="Noor means light in Arabic.">
+            </label>
+            <label class="full">Brand story
+              <textarea id="sf-story" rows="7" maxlength="2500" placeholder="Where the brand began, what makes it different, why you do it."></textarea>
+            </label>
+            <label>WhatsApp number for orders
+              <input id="sf-wa" inputmode="tel" placeholder="254712345678">
+            </label>
+            <label>Phone shown on the site
+              <input id="sf-phone" inputmode="tel" placeholder="+254 712 345 678">
+            </label>
+            <label>Email shown on the site
+              <input id="sf-email" type="email" placeholder="hello@example.com">
+            </label>
+            <label>Address or area
+              <input id="sf-address" maxlength="160" placeholder="Shop, street, town">
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn-gold" type="submit">Save details</button>
+            <span class="notice" id="sfMsg" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
-  <div id="cartItems"></div>
-  <p class="total">Total: KES <span id="cartTotal">0</span></p>
-  <div class="checkout">
-    <form id="checkoutForm">
-      <input name="name" placeholder="Full name" required>
-      <input name="phone" placeholder="Phone number" required>
-      <input name="location" placeholder="Delivery location or 'Pickup'" required>
-      <textarea name="note" rows="2" placeholder="Note (optional)"></textarea>
-      <label><input type="checkbox" name="consent" required> I agree that my name, phone and delivery details can be used to process this order. See our <a href="policies.html">privacy policy</a>.</label>
-      <button type="submit">Order on WhatsApp</button>
-      <p class="notice" id="checkoutNotice"></p>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p><strong style="font-family:var(--serif);font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)">Noor Abyan</strong></p>
+        <div id="footInfo"></div>
+      </div>
+      <div class="links">
+        <a href="policies.html#privacy">Privacy</a>
+        <a href="policies.html#terms">Terms</a>
+        <a href="policies.html#refunds">Refunds</a>
+        <a href="#owner">Owner login</a>
+      </div>
+    </div>
+    <p class="thanks">Special thanks to Cozy</p>
+  </div>
+</footer>
+
+<!-- cart -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cart" aria-label="Cart" hidden>
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="btn-ghost btn-small" id="cartClose" type="button">Close</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartLines"></div>
+    <div class="total"><span>Total</span><span id="cartTotal">KES 0</span></div>
+    <form id="checkout" class="form-grid" autocomplete="on">
+      <input id="co-name" name="name" placeholder="Full name" autocomplete="name" required>
+      <input id="co-phone" name="phone" placeholder="Phone number" inputmode="tel" autocomplete="tel" required>
+      <input id="co-loc" name="loc" placeholder="Delivery place, or write Pickup" required>
+      <textarea id="co-note" rows="2" placeholder="Note (optional)"></textarea>
+      <label class="check"><input id="co-consent" type="checkbox" required> <span>I agree that my name, phone and delivery details are used to process this order. See the <a href="policies.html#privacy">privacy policy</a>.</span></label>
+      <button class="btn-gold" type="submit" id="coBtn">Order on WhatsApp</button>
+      <p class="notice" id="coMsg" role="status"></p>
+      <a class="btn-ghost" id="waLink" href="#" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
     </form>
   </div>
 </aside>
 
-<footer>
-  <div id="businessInfo"></div>
-  <p class="meta">Special thanks to Cozy</p>
-  <p><a href="policies.html">Privacy</a> · <a href="policies.html#terms">Terms</a> · <a href="policies.html#refunds">Refunds</a></p>
-</footer>
+<!-- product detail -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Perfume details" hidden>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<a class="pill" id="demoPill" href="#owner" hidden>Preview mode: open the owner panel</a>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
