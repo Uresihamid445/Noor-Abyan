@@ -273,7 +273,7 @@
     $('sheet').innerHTML = '<button class="x" type="button" id="sheetClose" aria-label="Close">✕</button>' +
       '<div class="media">' + media + '</div><div>' +
       '<h2>' + esc(p.name) + '</h2><div class="price">' + money(p.price) + '</div>' +
-      (p.description ? '<p style="color:#E8DDD2;margin:0">' + esc(p.description) + '</p>' : '') +
+      (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') +
       '<table class="spec"><tbody>' + rows + '</tbody></table>' +
       (p.in_stock ? '<button class="btn-gold" type="button" data-add="' + esc(p.id) + '" data-close="1">Add to cart</button>' : '<span class="tag out">Sold out</span>') +
       '</div>';
@@ -436,7 +436,8 @@
 
   /* ---------- routing + start ---------- */
   function route() {
-    var owner = location.hash === '#owner';
+    // The owner panel opens at #owner, or at /admin (until the visitor goes back to the shop)
+    var owner = location.hash === '#owner' || (location.hash === '' && /\/admin\/?$/.test(location.pathname));
     closeAll();
     $('shop').hidden = owner; $('owner').hidden = !owner; $('demoPill').hidden = LIVE || owner;
     if (owner) { window.scrollTo(0, 0); ownerInit(); }
@@ -448,7 +449,7 @@
   window.addEventListener('hashchange', route);
 
   renderGrid(); renderTexts(); renderCart(); route();
-  store.settings().catch(function () { return {}; }).then(function (s) { state.settings = s || {}; renderTexts(); if (location.hash === '#owner') fillSettings(); });
+  store.settings().catch(function () { return {}; }).then(function (s) { state.settings = s || {}; renderTexts(); if (!$('owner').hidden) fillSettings(); });
   store.list().then(function (rows) { state.products = rows; state.loaded = true; renderGrid(); renderCart(); renderOwnerList(); })
     .catch(function () { state.loaded = true; state.failed = true; renderGrid(); });
 })();
